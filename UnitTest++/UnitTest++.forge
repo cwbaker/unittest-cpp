@@ -1,5 +1,5 @@
 
-for _, cc in toolsets('cc.*') do
+for _, cc in toolsets('^cc.*') do
     local cc = cc:inherit {
         warning_level = 0;
     };

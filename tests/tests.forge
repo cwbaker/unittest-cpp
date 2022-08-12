@@ -1,14 +1,14 @@
 
-for _, forge in toolsets('cc.*') do 
-    local forge = forge:inherit {
+for _, cc in toolsets('^cc.*') do 
+    local cc = cc:inherit {
         warning_level = 0;
     };
 
-    forge:all {
-        forge:Executable '${bin}/TestUnitTest++' {
+    cc:all {
+        cc:Executable '${bin}/TestUnitTest++' {
             '${lib}/UnitTest++_${platform}_${architecture}';
 
-            forge:Cxx '${obj}/%1' {
+            cc:Cxx '${obj}/%1' {
                 'Main.cpp',
                 'TestAssertHandler.cpp',
                 'TestCheckMacros.cpp',
